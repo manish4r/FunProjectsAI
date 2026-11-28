@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f5">
+    <meta name="description" content="An interactive workforce learning, skills, and readiness intelligence dashboard.">
+    <title>People Intelligence — Learning &amp; Skills</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="People Intelligence home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>people<span class="brand-light">intel</span></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <button class="nav-link active" type="button" data-view="overview"><span class="nav-icon">▦</span>Overview</button>
+          <button class="nav-link" type="button" data-view="skills"><span class="nav-icon">◇</span>Skills &amp; readiness</button>
+          <button class="nav-link" type="button" data-view="learning"><span class="nav-icon">▤</span>Learning analytics</button>
+          <button class="nav-link" type="button" data-view="people"><span class="nav-icon">♙</span>People profiles</button>
+        </nav>
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-insight">
+          <div class="insight-glyph">✳</div>
+          <strong>People are your advantage.</strong>
+          <p>Turn learning signals into your next workforce move.</p>
+        </div>
+        <div class="sidebar-footer"><span class="live-dot"></span> Synthetic demo data <span class="data-count">· 750 people</span></div>
+      </aside>
+
+      <div class="main-shell">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Workforce intelligence</span><span class="breadcrumb-slash">/</span><strong id="page-title">Overview</strong></div>
+          <div class="topbar-right">
+            <span class="period-note"><span class="live-dot"></span> Data refreshed today</span>
+            <button id="export-button" class="button button-outline" type="button"><span aria-hidden="true">↓</span> Export report</button>
+            <div class="display-controls" role="group" aria-label="Display settings">
+              <button id="decrease-font" class="font-size-button" type="button" aria-label="Decrease font size" title="Decrease font size">A−</button>
+              <button id="increase-font" class="font-size-button" type="button" aria-label="Increase font size" title="Increase font size">A+</button>
+              <button id="theme-toggle" class="theme-button" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span class="theme-icon" aria-hidden="true">◐</span></button>
+            </div>
+            <button class="user-chip" type="button" aria-label="Signed in as Alex Morgan"><span class="user-avatar">AM</span><span class="user-name">Alex Morgan</span><span class="chevron">⌄</span></button>
+          </div>
+        </header>
+
+        <main class="content">
+          <section class="page-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-mark">✳</span> PEOPLE &amp; CAPABILITY</div>
+              <h1 id="heading-title">Learning that moves us forward.</h1>
+              <p id="heading-subtitle">A clear view of workforce capability, learning momentum, and what to do next.</p>
+            </div>
+            <div class="heading-aside"><span id="period-label" class="period-chip">● &nbsp;Last 12 months</span><span id="scope-count">Across 750 employees</span></div>
+          </section>
+
+          <section class="filter-bar" aria-label="Dashboard filters">
+            <div class="filter-intro"><span class="filter-icon">☷</span><span>FILTERS</span></div>
+            <label class="filter-control"><span>Department</span><select id="department-filter" aria-label="Filter by department"></select></label>
+            <label class="filter-control"><span>Role</span><select id="role-filter" aria-label="Filter by role"></select></label>
+            <label class="filter-control"><span>Location</span><select id="location-filter" aria-label="Filter by location"></select></label>
+            <label class="filter-control"><span>Skill</span><select id="skill-filter" aria-label="Filter by skill"></select></label>
+            <label class="filter-control"><span>Course</span><select id="course-filter" aria-label="Filter by course"></select></label>
+            <label class="filter-control period-filter"><span>Period</span><select id="period-filter" aria-label="Filter reporting period"><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="180">Last 6 months</option><option value="365" selected>Last 12 months</option></select></label>
+            <button id="reset-filters" class="reset-button" type="button">Reset</button>
+          </section>
+          <div id="active-filter-note" class="active-filter-note hidden" aria-live="polite"></div>
+
+          <section class="view-panel active" id="overview-view" aria-label="Executive overview">
+            <div class="section-title-row">
+              <div><h2>Workforce at a glance</h2><p>Signals across employee capability and learning activity</p></div>
+              <span class="section-context">EXECUTIVE SUMMARY</span>
+            </div>
+            <div id="overview-kpis" class="kpi-grid"></div>
+            <div class="overview-grid">
+              <article class="card readiness-card">
+                <div class="card-heading"><div><h3>Workforce readiness</h3><p>Current skills against role requirements</p></div><span class="mini-tag">ROLE FIT</span></div>
+                <div id="readiness-content"></div>
+              </article>
+              <article class="card skill-demand-card">
+                <div class="card-heading"><div><h3>Skill supply vs. demand</h3><p>Where capability is most constrained</p></div><button class="quiet-link" data-navigate="skills" type="button">Explore skills <span>→</span></button></div>
+                <div id="supply-content"></div>
+              </article>
+              <article class="card learning-trend-card">
+                <div class="card-heading"><div><h3>Learning momentum</h3><p>Enrollments and completions over time</p></div><button class="quiet-link" data-navigate="learning" type="button">View analytics <span>→</span></button></div>
+                <div id="overview-trend"></div>
+              </article>
+              <article class="card department-card">
+                <div class="card-heading"><div><h3>Department pulse</h3><p>Learning completion and skill coverage</p></div><span class="mini-tag">BY DEPARTMENT</span></div>
+                <div id="department-pulse"></div>
+              </article>
+            </div>
+            <div class="section-title-row alert-section-title"><div><h2>Needs your attention</h2><p>Prioritized signals to help teams move forward</p></div><span id="alert-count" class="alert-count"></span></div>
+            <div id="alerts-list" class="alerts-list"></div>
+          </section>
+
+          <section class="view-panel" id="skills-view" aria-label="Skills and readiness analysis">
+            <div class="section-title-row"><div><h2>Skills &amp; role readiness</h2><p>Understand the distance between skills people have and skills roles need.</p></div><span class="section-context">CAPABILITY PLANNING</span></div>
+            <div id="skills-kpis" class="kpi-grid compact-kpis"></div>
+            <div class="analysis-grid">
+              <article class="card wide-card"><div class="card-heading"><div><h3>Department skill-gap heatmap</h3><p>Average proficiency gap by skill · higher values mean more development needed</p></div><span class="legend"><i></i> Gap severity</span></div><div id="heatmap" class="heatmap-wrap"></div></article>
+              <article class="card"><div class="card-heading"><div><h3>Role readiness</h3><p>People closest to their target role</p></div></div><div id="role-readiness"></div></article>
+              <article class="card wide-card"><div class="card-heading"><div><h3>Critical skill demand</h3><p>Largest shortages between required and available proficiency</p></div><span class="mini-tag">SUPPLY / DEMAND</span></div><div id="skill-supply-table"></div></article>
+            </div>
+          </section>
+
+          <section class="view-panel" id="learning-view" aria-label="Learning analytics">
+            <div class="section-title-row"><div><h2>Learning analytics</h2><p>Participation, learning outcomes, and course effectiveness in one view.</p></div><span class="section-context">LEARNING IMPACT</span></div>
+            <div id="learning-kpis" class="kpi-grid compact-kpis"></div>
+            <div class="analysis-grid learning-grid">
+              <article class="card wide-card"><div class="card-heading"><div><h3>Learning activity</h3><p>Enrollments and course completions over time</p></div><div class="chart-legend"><span><i class="legend-enrolled"></i> Enrolled</span><span><i class="legend-completed"></i> Completed</span></div></div><div id="learning-trend" class="large-chart"></div></article>
+              <article class="card"><div class="card-heading"><div><h3>Learning outcomes</h3><p>Assessment uplift and learner feedback</p></div></div><div id="learning-outcomes"></div></article>
+              <article class="card wide-card"><div class="card-heading"><div><h3>Course effectiveness</h3><p>Completion rate, learner rating, and assessment gain</p></div><span class="mini-tag">COURSE PERFORMANCE</span></div><div id="course-table"></div></article>
+              <article class="card"><div class="card-heading"><div><h3>Learning by department</h3><p>Completion rate vs. learning hours</p></div></div><div id="learning-departments"></div></article>
+            </div>
+          </section>
+
+          <section class="view-panel" id="people-view" aria-label="Employee skill profiles">
+            <div class="section-title-row"><div><h2>People &amp; skill profiles</h2><p>Explore individual capability, development areas, and role fit.</p></div><span class="section-context">TEAM VIEW</span></div>
+            <div class="people-toolbar"><div id="people-result-count"></div><label class="search-box"><span aria-hidden="true">⌕</span><input id="people-search" type="search" placeholder="Search name or employee ID" aria-label="Search people"></label><label class="sort-control"><span>Sort by</span><select id="people-sort" aria-label="Sort employees"><option value="gap">Largest skill gap</option><option value="readiness">Role readiness</option><option value="name">Name A–Z</option></select></label></div>
+            <article class="card table-card"><div class="table-scroll"><table><thead><tr><th>EMPLOYEE</th><th>DEPARTMENT / ROLE</th><th>LOCATION</th><th>TOP SKILL GAP</th><th>ROLE READINESS</th><th>LEARNING</th><th></th></tr></thead><tbody id="people-table"></tbody></table></div><div class="table-footer"><span id="table-range"></span><div class="pagination"><button id="prev-page" type="button" aria-label="Previous page">←</button><span id="page-indicator"></span><button id="next-page" type="button" aria-label="Next page">→</button></div></div></article>
+          </section>
+
+          <footer class="content-footer"><span>People Intelligence <span class="footer-divider">·</span> Workforce learning &amp; capability</span><span>Demo data is synthetic and generated in your browser.</span></footer>
+        </main>
+      </div>
+    </div>
+
+    <dialog id="employee-dialog" class="employee-dialog" aria-labelledby="dialog-name">
+      <div id="employee-detail"></div>
+      <button class="dialog-close" id="dialog-close" type="button" aria-label="Close employee profile">×</button>
+    </dialog>
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </body>
+</html>
