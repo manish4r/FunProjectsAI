@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f2">
+    <meta name="description" content="A personal math tutor that finds the idea behind a missed quiz question and helps you master it.">
+    <title>Gapwise — your math learning guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Gapwise home">
+        <span class="brand-mark" aria-hidden="true">g<span>.</span></span>
+        <span>gapwise</span>
+      </a>
+      <div class="topbar-actions">
+        <div class="topbar-note"><span class="status-dot"></span> Your personal learning space</div>
+        <div class="display-controls" aria-label="Display settings">
+          <button class="font-size-button" id="decrease-font" type="button" aria-label="Decrease font size" title="Decrease font size">A−</button>
+          <button class="font-size-button" id="increase-font" type="button" aria-label="Increase font size" title="Increase font size">A+</button>
+          <button class="theme-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+            <span class="theme-icon" aria-hidden="true">◐</span>
+          </button>
+        </div>
+      </div>
+      <div class="avatar" aria-label="Student profile">S</div>
+    </header>
+
+    <main>
+      <section id="welcome" class="welcome-layout">
+        <div class="welcome-copy">
+          <div class="eyebrow"><span class="sparkle" aria-hidden="true">✳</span> A LITTLE MORE CLARITY, EVERY DAY</div>
+          <h1>Find the <span>why</span><br>behind the wrong answer.</h1>
+          <p class="welcome-description">A missed question isn't a dead end. Take a quick check, uncover the idea that needs a little love, and build it back up—one small lesson at a time.</p>
+          <div class="welcome-details">
+            <div class="detail-item"><span class="detail-icon check-icon" aria-hidden="true">✓</span><span>Just 5 questions</span></div>
+            <div class="detail-item"><span class="detail-icon clock-icon" aria-hidden="true">◷</span><span>About 3 minutes</span></div>
+            <div class="detail-item"><span class="detail-icon bulb-icon" aria-hidden="true">✳</span><span>Lessons made for you</span></div>
+          </div>
+          <button class="button button-primary start-button" id="start-button" type="button">Start my check <span aria-hidden="true">→</span></button>
+          <p class="reassurance">No grades, no pressure. This is just for you.</p>
+        </div>
+        <div class="welcome-art" aria-label="Illustration of a notebook with a fraction and a plant">
+          <div class="art-sun"></div>
+          <div class="art-note">
+            <div class="note-top"><span>YOUR LEARNING NOTEBOOK</span><span class="note-stars">✳</span></div>
+            <div class="fraction-art"><span>1</span><i></i><span>2</span><b>=</b><span>2</span><i></i><span>4</span></div>
+            <div class="note-caption"><span class="caption-line"></span> Same amount, new way to see it.</div>
+            <div class="note-stamp">OH,<br>I GET IT!</div>
+          </div>
+          <div class="art-plant"><span class="plant-leaf leaf-one"></span><span class="plant-leaf leaf-two"></span><span class="plant-leaf leaf-three"></span><span class="plant-stem"></span><span class="plant-pot"></span></div>
+          <div class="art-sparkle sparkle-one">✳</div><div class="art-sparkle sparkle-two">✦</div>
+          <div class="art-label">Small steps. Big <span>aha!</span></div>
+        </div>
+      </section>
+
+      <section class="subject-strip" aria-label="Diagnostic subject">
+        <div class="subject-symbol" aria-hidden="true">½</div>
+        <div class="subject-copy"><span class="section-label">TODAY'S QUICK CHECK</span><strong>Fractions &amp; ratios</strong></div>
+        <span class="subject-level">FOUNDATIONS</span>
+        <span class="subject-change">A friendly place to start <span aria-hidden="true">↗</span></span>
+      </section>
+
+      <section class="how-section">
+        <div class="how-heading"><span class="section-label">HOW GAPWISE WORKS</span><h2>From “hmm” to “aha!”</h2></div>
+        <div class="steps-grid">
+          <article class="step-card"><div class="step-number">01 <span>✳</span></div><div class="step-icon icon-quiz" aria-hidden="true">☷</div><h3>Try a few</h3><p>Answer five quick questions. Take your time—this isn't a test.</p></article>
+          <article class="step-card"><div class="step-number">02 <span>✳</span></div><div class="step-icon icon-discover" aria-hidden="true">⌕</div><h3>Find your missing piece</h3><p>We look for the concept behind your answer, not just right or wrong.</p></article>
+          <article class="step-card"><div class="step-number">03 <span>✳</span></div><div class="step-icon icon-grow" aria-hidden="true">↗</div><h3>Grow your confidence</h3><p>Get a bite-sized lesson, a real-world example, and a fresh try.</p></article>
+        </div>
+      </section>
+      <footer class="footer"><span>Made for curious minds.</span><span>Learning is a practice, not a performance <span aria-hidden="true">✳</span></span></footer>
+
+      <section id="quiz" class="work-section hidden" aria-labelledby="quiz-title">
+        <div class="work-heading"><button class="text-button" id="back-home" type="button">← Back to home</button><span class="section-label">YOUR QUICK CHECK</span><h1 id="quiz-title">Let's see what you know.</h1><p>Five questions, one at a time. Pick the answer that feels right.</p></div>
+        <div class="quiz-card" id="quiz-card"></div>
+      </section>
+
+      <section id="results" class="work-section hidden" aria-labelledby="results-title">
+        <div class="work-heading"><span class="section-label">YOUR LEARNING SNAPSHOT</span><h1 id="results-title">Every answer helps us learn.</h1><p id="results-summary"></p></div>
+        <div id="diagnosis-list" class="diagnosis-list"></div>
+        <button class="button button-primary" id="retry-button" type="button">Try another quick check <span aria-hidden="true">→</span></button>
+        <button class="text-button results-home" id="results-home" type="button">Back to home</button>
+      </section>
+    </main>
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </body>
+</html>

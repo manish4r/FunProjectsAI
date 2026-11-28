@@ -1,0 +1,74 @@
+{
+  "fraction_meaning": {
+    "title": "What a fraction is really saying",
+    "prerequisite": "Equal-sized parts",
+    "diagnosis": "It looks like the numerator and denominator may be getting mixed up, or the whole and its parts aren't quite connected yet. A fraction tells us how many equal parts we have out of how many equal parts make up one whole.",
+    "lesson": "Think of the denominator as the name of the piece size and the numerator as how many of those pieces you have. In 3/4, the whole is split into four equal pieces, and we are talking about three of them. The pieces need to be equal in size for the fraction to describe the whole fairly.",
+    "analogy": "Imagine a chocolate bar broken into 4 equal squares. If you take 3 squares, you have 3 out of the 4 total squares: 3/4. The 4 still counts the whole bar, even when some squares are gone.",
+    "steps": ["Count the total equal pieces: this is the denominator.", "Count the pieces being described: this is the numerator.", "Say it aloud: “___ out of ___ equal pieces.”"],
+    "mastery": [
+      {"prompt":"A sandwich is cut into 6 equal pieces. You eat 2. What fraction did you eat?","choices":["2/6","6/2"],"answer":"2/6","explanation":"Two eaten pieces out of six total pieces is 2/6."},
+      {"prompt":"In 4/7, what does the 7 tell you?","choices":["The total number of equal parts","The number of parts selected"],"answer":"The total number of equal parts","explanation":"The denominator (bottom number) tells you how many equal parts make the whole."}
+    ]
+  },
+  "equivalent_fractions": {
+    "title": "Different fractions, same amount",
+    "prerequisite": "Fraction meaning and multiplication",
+    "diagnosis": "The answer suggests the top and bottom numbers may be changing independently. Equivalent fractions look different but name the same amount; whatever you do to the numerator, do to the denominator too.",
+    "lesson": "Multiplying or dividing both parts of a fraction by the same nonzero number creates an equivalent fraction. You are splitting each existing piece into smaller pieces (or grouping pieces together), not changing the amount covered.",
+    "analogy": "One half of a chocolate bar is the same amount as two quarters. The quarters are smaller pieces, but two of them cover the same chocolate as one half.",
+    "steps": ["Choose the same factor for the top and bottom.", "Multiply or divide both numbers by that factor.", "Check that the fraction still represents the same amount."],
+    "mastery": [
+      {"prompt":"Complete the equivalent fraction: 2/3 = ?/6","choices":["4","3"],"answer":"4","explanation":"The denominator is multiplied by 2, so multiply the numerator by 2: 2×2=4."},
+      {"prompt":"Which is equivalent to 3/4?","choices":["6/8","3/8"],"answer":"6/8","explanation":"Multiplying both 3 and 4 by 2 gives 6/8."}
+    ]
+  },
+  "compare_fractions": {
+    "title": "Which fraction is bigger?",
+    "prerequisite": "Fraction meaning and equivalent fractions",
+    "diagnosis": "The selected answer points to a tricky part of comparing fractions: a bigger denominator does not automatically mean a bigger fraction. When the whole is the same, more pieces means each piece is smaller.",
+    "lesson": "For unit fractions like 1/3 and 1/5, imagine splitting the same whole into equal pieces. Thirds are bigger than fifths because the whole is cut fewer times. For other fractions, rewrite them with a common denominator so you compare equal-size pieces.",
+    "analogy": "Cut the same pizza into 3 slices, then into 5 slices. One slice from the 3-slice pizza is bigger. For 3/4 versus 2/3, rename both in twelfths: 9/12 versus 8/12.",
+    "steps": ["Check that both fractions refer to the same-sized whole.", "For unit fractions, fewer total pieces means larger pieces.", "Otherwise, find a common denominator and compare numerators."],
+    "mastery": [
+      {"prompt":"Which is larger: 1/4 or 1/6?","choices":["1/4","1/6"],"answer":"1/4","explanation":"Four equal pieces are larger than six equal pieces of the same whole."},
+      {"prompt":"Which is larger: 2/5 or 4/5?","choices":["2/5","4/5"],"answer":"4/5","explanation":"The pieces are the same size, so the fraction with more pieces is larger."}
+    ]
+  },
+  "add_like_fractions": {
+    "title": "Adding fractions with the same denominator",
+    "prerequisite": "Fraction meaning",
+    "diagnosis": "It looks like the denominator may be changing during addition or subtraction. When the denominators match, the fractions already count the same-sized pieces—combine the top numbers and keep the piece size.",
+    "lesson": "The denominator names the size of the pieces. If both fractions are sevenths, adding them gives a larger count of sevenths, not a new piece size. For example, 2/7+3/7=5/7.",
+    "analogy": "If you have 2 slices of a pizza cut into 7 equal slices, then get 3 more slices from a pizza cut the same way, you now have 5 sevenths of a pizza. The slices are still sevenths.",
+    "steps": ["Check that the denominators match.", "Add or subtract the numerators.", "Keep the denominator, then simplify if possible."],
+    "mastery": [
+      {"prompt":"What is 3/8 + 2/8?","choices":["5/8","5/16"],"answer":"5/8","explanation":"Add the numerators and keep the denominator: 3+2=5 eighths."},
+      {"prompt":"What is 7/10 − 4/10?","choices":["3/10","3/0"],"answer":"3/10","explanation":"Subtract the numerators and keep the denominator: 7−4=3 tenths."}
+    ]
+  },
+  "unlike_fractions": {
+    "title": "Adding fractions with different denominators",
+    "prerequisite": "Equivalent fractions and like-denominator addition",
+    "diagnosis": "These fractions name different-sized pieces, so their top numbers can't be combined yet. First rename them as equivalent fractions with the same denominator; then the pieces match and can be added or subtracted.",
+    "lesson": "You can't directly combine halves and fourths because they are not the same size. Convert to a common denominator first: 1/2 is 2/4, so 1/2+1/4 becomes 2/4+1/4=3/4.",
+    "analogy": "It is like adding 1 metre to 1 centimetre: make the units match first. With fractions, a common denominator gives both numbers the same-size pieces.",
+    "steps": ["Find a shared multiple of both denominators.", "Rewrite each fraction as an equivalent fraction using that denominator.", "Add or subtract the numerators and keep the shared denominator."],
+    "mastery": [
+      {"prompt":"What is 1/2 + 1/6?","choices":["4/6","2/8"],"answer":"4/6","explanation":"Rewrite 1/2 as 3/6, then add 3/6+1/6=4/6."},
+      {"prompt":"What is 3/4 − 1/4?","choices":["2/4","2/0"],"answer":"2/4","explanation":"The denominators already match, so subtract 3−1 and keep fourths."}
+    ]
+  },
+  "ratio_meaning": {
+    "title": "Ratios: keeping the relationship",
+    "prerequisite": "Multiplication and part-to-part comparisons",
+    "diagnosis": "The answer suggests the order of the quantities or the way a ratio scales may be getting tangled. A ratio compares quantities in a stated order; an equivalent ratio keeps the same relationship by multiplying or dividing both quantities by the same factor.",
+    "lesson": "A ratio of 2 red apples to 3 green apples is 2:3. If you make three identical bowls, both amounts triple: 6 red and 9 green, still 2:3. Scale both quantities together to keep the mixture or comparison consistent.",
+    "analogy": "Think of a drink recipe: 2 cups of water for every 1 scoop of powder. Making twice as much means 4 cups of water and 2 scoops. If only one amount changes, it won't taste the same.",
+    "steps": ["Read the ratio in the order named.", "Identify whether it compares part-to-part or part-to-whole.", "To scale a ratio, multiply or divide both quantities by the same factor."],
+    "mastery": [
+      {"prompt":"The ratio of cats to dogs is 3:2. Which number counts dogs?","choices":["2","3"],"answer":"2","explanation":"Cats are listed first and dogs second, so the second number (2) counts dogs."},
+      {"prompt":"A recipe needs 3 cups of oats for 2 batches. How many cups for 4 batches?","choices":["6 cups","5 cups"],"answer":"6 cups","explanation":"Four batches is double two batches, so double 3 cups to 6."}
+    ]
+  }
+}
