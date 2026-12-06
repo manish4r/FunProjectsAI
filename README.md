@@ -10,6 +10,7 @@
   - Built in 15 credits using gpt-6-luna OpenAI model of GitHub Copilot in VS Code
   - <img width="1232" height="674" alt="image" src="https://github.com/user-attachments/assets/1d619e7b-76fd-4ee8-acbf-a700837e2e60" />
 
-  * [Raw Data to Review-Ready Analytics Copilot](raw-data-review-copilot/README.md) - Fieldnotes
+* [Raw Data to Review-Ready Analytics Copilot](raw-data-review-copilot/README.md) - Fieldnotes
   - A browser-based analytics workspace for inspecting CSV/SQLite data, asking plain-language questions, and exporting a review-ready report with charts.
   - Built in 19 credits using gpt-6-luna OpenAI model of GitHub Copilot in VS Code
+  - <img width="1232" height="710" alt="image" src="https://github.com/user-attachments/assets/3e9b8a15-cc0a-4c4f-be84-18beaf12caeb" />
