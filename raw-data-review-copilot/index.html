@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f5">
+    <meta name="description" content="Turn raw business data into review-ready analysis, charts, and executive summaries.">
+    <title>Fieldnotes — Analytics Copilot</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Fieldnotes home"><span class="brand-mark">f.</span><span>fieldnotes<span class="brand-light">.ai</span></span></a>
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <a class="nav-link active" href="#workspace"><span class="nav-icon">▦</span>Analysis workspace</a>
+          <a class="nav-link" href="#data-health"><span class="nav-icon">◇</span>Data health</a>
+          <a class="nav-link" href="#insights"><span class="nav-icon">✳</span>Insights &amp; reports</a>
+        </nav>
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-note"><span class="note-icon">✦</span><strong>Good analysis starts with good questions.</strong><p>Explore a signal, check the evidence, then share what matters.</p></div>
+        <div class="sidebar-footer"><span class="live-dot"></span><span id="data-status">Demo data · local only</span></div>
+      </aside>
+
+      <main class="main-shell" id="workspace">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Analytics</span><span class="slash">/</span><strong>Review workspace</strong></div>
+          <div class="topbar-actions"><span class="privacy-note"><span class="lock">▣</span> Your data stays in this browser</span><button class="button button-outline pdf-button" id="export-pdf" type="button">Print / PDF</button><div class="display-controls" role="group" aria-label="Display settings"><button id="decrease-font" class="font-size-button" type="button" aria-label="Decrease font size" title="Decrease font size">A−</button><button id="increase-font" class="font-size-button" type="button" aria-label="Increase font size" title="Increase font size">A+</button><button id="theme-toggle" class="theme-button" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span class="theme-icon" aria-hidden="true">◐</span></button></div><button class="avatar" aria-label="Analyst profile" type="button">AN</button></div>
+        </header>
+        <div class="content">
+          <section class="page-heading">
+            <div><div class="eyebrow"><span>✦</span> YOUR BUSINESS, IN BETTER FOCUS</div><h1>Make the numbers<br><em>make sense.</em></h1><p>Explore your raw data, uncover the story, and share a clear next step.</p></div>
+            <div class="heading-stamp"><span class="stamp-mark">✳</span><span><strong>ANALYSIS BRIEF</strong><small id="updated-label">Ready when you are</small></span></div>
+          </section>
+
+          <section class="data-ribbon" aria-label="Dataset summary">
+            <div class="source-block"><span class="source-icon">▤</span><div><span class="meta-label">CURRENT DATASET</span><strong id="dataset-name">Subscription performance · Sample</strong></div></div>
+            <div class="data-stat"><span class="meta-label">RECORDS</span><strong id="row-count">1,000</strong></div>
+            <div class="data-stat"><span class="meta-label">COLUMNS</span><strong id="column-count">10</strong></div>
+            <div class="health-stat"><span class="health-ring">✓</span><div><span class="meta-label">DATA HEALTH</span><strong id="health-score">Good shape</strong></div></div>
+            <label class="button button-dark upload-button" for="file-input"><span>＋</span> Upload data<input id="file-input" type="file" accept=".csv,.db,.sqlite,.sqlite3,application/vnd.sqlite3,application/x-sqlite3"></label>
+          </section>
+
+          <section class="health-panel" id="data-health" aria-label="Data quality overview">
+            <div class="health-heading"><div><span class="section-kicker">01 / DATA QUALITY</span><h2>A quick read on your data.</h2></div><span id="quality-summary" class="quality-summary">No major issues detected</span></div>
+            <div class="quality-grid" id="quality-grid"></div>
+            <div class="schema-wrap"><div class="schema-head"><div><strong>Schema overview</strong><span>Types are inferred from the data sample</span></div><button id="schema-toggle" type="button" class="text-button">View all columns ↓</button></div><div id="schema-table" class="schema-table"></div></div>
+          </section>
+
+          <section class="explore-section">
+            <div class="explore-heading"><div><span class="section-kicker">02 / ASK YOUR DATA</span><h2>What would you like to know?</h2><p>Ask a business question in plain language. Review the query before it runs.</p></div><span class="safe-badge"><span>✓</span> Read-only analysis</span></div>
+            <form id="question-form" class="ask-box">
+              <span class="ask-spark">✳</span><label for="question-input" class="sr-only">Ask a question about your data</label>
+              <input id="question-input" type="text" placeholder="e.g. Which plan has the highest monthly revenue?" autocomplete="off">
+              <button id="ask-button" class="button button-dark ask-button" type="submit">Explore <span>→</span></button>
+            </form>
+            <div class="prompt-row"><span>TRY ASKING</span><button type="button" class="prompt-chip">Monthly revenue trend</button><button type="button" class="prompt-chip">Average MRR by plan</button><button type="button" class="prompt-chip">Which regions have the most customers?</button><button type="button" class="prompt-chip">Show revenue vs. customer age</button></div>
+          </section>
+
+          <section class="results-section" id="insights">
+            <div class="results-title"><div><span class="section-kicker">03 / FINDINGS</span><h2 id="result-title">A starting point for your analysis.</h2></div><span id="result-status" class="result-status">SAMPLE INSIGHT</span></div>
+            <div class="result-grid">
+              <article class="card chart-card"><div class="card-heading"><div><h3 id="chart-title">Monthly recurring revenue</h3><p id="chart-subtitle">Revenue by month · sample dataset</p></div><button class="icon-button" id="chart-download" type="button" aria-label="Download chart as SVG" title="Download chart">↓</button></div><div id="chart-wrap" class="chart-wrap"></div><div id="chart-legend" class="chart-legend"></div></article>
+              <article class="card insight-card"><div class="card-heading"><div><h3>What stands out</h3><p>Signals worth a closer look</p></div><span class="insight-glyph">✳</span></div><div id="insight-copy" class="insight-copy"></div><div class="outlier-box" id="outlier-box"><span class="outlier-icon">!</span><div><strong>Outlier watch</strong><p id="outlier-copy">Statistical callouts will appear with your analysis.</p></div></div><div class="recommendation" id="recommendation"></div></article>
+            </div>
+            <details class="query-details" open><summary><span class="code-icon">{ }</span><span><strong>Query used</strong><small>Validated read-only SQL</small></span><span class="summary-chevron">⌄</span></summary><div class="sql-area"><pre id="sql-output"></pre><button id="copy-sql" type="button" class="text-button">Copy query</button></div></details>
+          </section>
+          <footer class="footer"><span>FIELDNOTES <span class="dot-sep">·</span> ANALYSIS WITH CONTEXT</span><span>Review findings with domain experts before making decisions.</span></footer>
+        </div>
+      </main>
+    </div>
+    <dialog id="quality-dialog" class="quality-dialog" aria-labelledby="quality-dialog-title">
+      <div class="quality-dialog-panel">
+        <header class="quality-dialog-header">
+          <div><span class="section-kicker">DATA QUALITY DETAILS</span><h2 id="quality-dialog-title"></h2><p id="quality-dialog-summary"></p></div>
+          <button id="quality-dialog-close" class="quality-dialog-close" type="button" aria-label="Close details">×</button>
+        </header>
+        <div id="quality-detail"></div>
+        <footer class="quality-dialog-footer"><span id="quality-page-status"></span><div id="quality-pagination" class="quality-pagination"><button id="quality-prev" type="button">← Previous</button><button id="quality-next" type="button">Next →</button></div></footer>
+      </div>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
